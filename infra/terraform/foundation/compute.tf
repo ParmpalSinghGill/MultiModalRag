@@ -164,6 +164,7 @@ resource "aws_lambda_function" "opensearch_ops" {
       SNAPSHOT_BASE_PATH  = local.snapshot_base_path
       SNAPSHOT_ROLE_ARN   = aws_iam_role.opensearch_snapshot.arn
       OPENSEARCH_INDEX    = var.opensearch_index
+      EMBEDDING_DIMENSION = "512"
     }
   }
   depends_on = [aws_cloudwatch_log_group.lambda, aws_iam_role_policy_attachment.ops_lambda_vpc]

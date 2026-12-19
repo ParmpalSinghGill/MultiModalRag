@@ -91,8 +91,7 @@ run "default_foundation" {
 }
 
 run "no_nat_mode_uses_public_task_subnets" {
-  command   = plan
-  state_key = "no_nat" # Separate state: protected resources cannot be planned away.
+  command = plan
   variables {
     enable_nat_gateway = false
     enable_cloudtrail  = false

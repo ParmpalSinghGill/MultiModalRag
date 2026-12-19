@@ -22,7 +22,7 @@ variable "environment" {
 
 variable "region" {
   type    = string
-  default = "us-east-1"
+  default = "ap-southeast-2"
 }
 
 provider "aws" {
@@ -39,10 +39,8 @@ locals {
 }
 
 resource "aws_s3_bucket" "state" {
-  bucket = local.bucket
-  lifecycle {
-    prevent_destroy = true
-  }
+  bucket        = local.bucket
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_versioning" "state" {

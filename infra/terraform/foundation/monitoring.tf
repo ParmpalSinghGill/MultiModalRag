@@ -145,11 +145,9 @@ resource "aws_budgets_budget" "monthly" {
 
 # -------------------------------- CloudTrail -------------------------------
 resource "aws_s3_bucket" "audit" {
-  count  = var.enable_cloudtrail ? 1 : 0
-  bucket = "${local.prefix}-audit-${local.account_id}"
-  lifecycle {
-    prevent_destroy = true
-  }
+  count         = var.enable_cloudtrail ? 1 : 0
+  bucket        = "${local.prefix}-audit-${local.account_id}"
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_public_access_block" "audit" {
@@ -258,4 +256,187 @@ resource "aws_cloudtrail" "main" {
   is_multi_region_trail         = true
   enable_log_file_validation    = true
   depends_on                    = [aws_s3_bucket_policy.audit]
+}
+
+# --------------------------- CloudWatch Dashboard --------------------------
+resource "aws_cloudwatch_dashboard" "main" {
+  dashboard_name = "${local.prefix}-overview"
+  dashboard_body = jsonencode({
+    widgets = [
+      {
+        type   = "metric"
+        x      = 0
+        y      = 0
+        width  = 8
+        height = 6
+        properties = {
+          title  = "SQS Ingestion & DLQ Depth"
+          region = var.region
+          stat   = "Maximum"
+          period = 60
+          metrics = [
+            ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", aws_sqs_queue.ingest.name, { label = "Ingest Visible" }],
+            ["AWS/SQS", "ApproximateNumberOfMessagesNotVisible", "QueueName", aws_sqs_queue.ingest.name, { label = "Ingest In-Flight" }],
+            ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", aws_sqs_queue.dlq.name, { label = "DLQ Visible", color = "#d62728" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 8
+        y      = 0
+        width  = 8
+        height = 6
+        properties = {
+          title  = "Step Functions Executions"
+          region = var.region
+          stat   = "Sum"
+          period = 60
+          metrics = [
+            ["AWS/States", "ExecutionsStarted", "StateMachineArn", aws_sfn_state_machine.ingest.arn, { label = "Started" }],
+            ["AWS/States", "ExecutionsSucceeded", "StateMachineArn", aws_sfn_state_machine.ingest.arn, { label = "Succeeded", color = "#2ca02c" }],
+            ["AWS/States", "ExecutionsFailed", "StateMachineArn", aws_sfn_state_machine.ingest.arn, { label = "Failed", color = "#d62728" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 16
+        y      = 0
+        width  = 8
+        height = 6
+        properties = {
+          title  = "Lambda Invocations & Errors"
+          region = var.region
+          stat   = "Sum"
+          period = 60
+          metrics = [
+            ["AWS/Lambda", "Invocations", "FunctionName", aws_lambda_function.pipeline_tasks.function_name, { label = "pipeline-tasks Invocations" }],
+            ["AWS/Lambda", "Errors", "FunctionName", aws_lambda_function.pipeline_tasks.function_name, { label = "pipeline-tasks Errors", color = "#d62728" }],
+            ["AWS/Lambda", "Invocations", "FunctionName", aws_lambda_function.control_api.function_name, { label = "control-api Invocations" }],
+            ["AWS/Lambda", "Errors", "FunctionName", aws_lambda_function.control_api.function_name, { label = "control-api Errors", color = "#ff7f0e" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 0
+        y      = 6
+        width  = 8
+        height = 6
+        properties = {
+          title  = "API Gateway Requests & Errors"
+          region = var.region
+          stat   = "Sum"
+          period = 60
+          metrics = [
+            ["AWS/ApiGateway", "Count", "ApiId", aws_apigatewayv2_api.main.id, { label = "Requests" }],
+            ["AWS/ApiGateway", "4xx", "ApiId", aws_apigatewayv2_api.main.id, { label = "4XX", color = "#ff7f0e" }],
+            ["AWS/ApiGateway", "5xx", "ApiId", aws_apigatewayv2_api.main.id, { label = "5XX", color = "#d62728" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 8
+        y      = 6
+        width  = 8
+        height = 6
+        properties = {
+          title  = "API Gateway Latency (ms)"
+          region = var.region
+          stat   = "Average"
+          period = 60
+          metrics = [
+            ["AWS/ApiGateway", "Latency", "ApiId", aws_apigatewayv2_api.main.id, { label = "Total Latency" }],
+            ["AWS/ApiGateway", "IntegrationLatency", "ApiId", aws_apigatewayv2_api.main.id, { label = "Backend Latency" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 16
+        y      = 6
+        width  = 8
+        height = 6
+        properties = {
+          title  = "ECS Fargate API Service Utilization (%)"
+          region = var.region
+          stat   = "Average"
+          period = 60
+          metrics = [
+            ["AWS/ECS", "CPUUtilization", "ClusterName", aws_ecs_cluster.main.name, "ServiceName", "${local.prefix}-api", { label = "API CPU %" }],
+            ["AWS/ECS", "MemoryUtilization", "ClusterName", aws_ecs_cluster.main.name, "ServiceName", "${local.prefix}-api", { label = "API Memory %" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 0
+        y      = 12
+        width  = 8
+        height = 6
+        properties = {
+          title  = "OpenSearch Cluster Health & Documents"
+          region = var.region
+          stat   = "Maximum"
+          period = 60
+          metrics = [
+            ["AWS/ES", "ClusterStatus.green", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "Green", color = "#2ca02c" }],
+            ["AWS/ES", "ClusterStatus.yellow", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "Yellow", color = "#ff7f0e" }],
+            ["AWS/ES", "ClusterStatus.red", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "Red", color = "#d62728" }],
+            ["AWS/ES", "SearchableDocuments", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "Searchable Docs", yAxis = "right" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 8
+        y      = 12
+        width  = 8
+        height = 6
+        properties = {
+          title  = "OpenSearch Search & Indexing Latency (ms)"
+          region = var.region
+          stat   = "Average"
+          period = 60
+          metrics = [
+            ["AWS/ES", "SearchLatency", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "Search Latency" }],
+            ["AWS/ES", "IndexingLatency", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "Indexing Latency" }]
+          ]
+        }
+      },
+      {
+        type   = "metric"
+        x      = 16
+        y      = 12
+        width  = 8
+        height = 6
+        properties = {
+          title  = "OpenSearch CPU, JVM & Free Storage"
+          region = var.region
+          stat   = "Maximum"
+          period = 60
+          metrics = [
+            ["AWS/ES", "CPUUtilization", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "CPU %" }],
+            ["AWS/ES", "JVMMemoryPressure", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "JVM Pressure %" }],
+            ["AWS/ES", "FreeStorageSpace", "DomainName", local.domain_name, "ClientId", local.account_id, { label = "Free Storage (MB)", yAxis = "right" }]
+          ]
+        }
+      },
+      {
+        type   = "log"
+        x      = 0
+        y      = 18
+        width  = 24
+        height = 6
+        properties = {
+          title  = "Recent Pipeline & API Logs"
+          region = var.region
+          query  = "SOURCE '${aws_cloudwatch_log_group.ecs_worker.name}' | SOURCE '${aws_cloudwatch_log_group.ecs_api.name}' | SOURCE '${aws_cloudwatch_log_group.lambda["pipeline-tasks"].name}' | SOURCE '${aws_cloudwatch_log_group.lambda["control-api"].name}' | SOURCE '${aws_cloudwatch_log_group.opensearch.name}' | fields @timestamp, @logStream, @message | sort @timestamp desc | limit 50"
+          view   = "table"
+        }
+      }
+    ]
+  })
 }

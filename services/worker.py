@@ -11,6 +11,7 @@ after parsing finishes, and chunk IDs are deterministic, so a rerun is safe.
 import argparse
 import json
 import os
+os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 import shutil
 import sys
 import tempfile
@@ -20,7 +21,7 @@ from typing import Any, Dict, List
 import boto3
 from botocore.exceptions import ClientError
 
-MAX_TOKENS = 220  # Safe window for all-MiniLM-L6-v2, matching index_to_opensearch.py
+MAX_TOKENS = 400  # Expanded chunk window for Amazon Titan Text Embeddings V2 (8K limit)
 
 
 def processed_key(doc_id: str, etag: str) -> str:
@@ -53,9 +54,33 @@ def make_portable(record: Dict[str, Any], source_uri: str) -> Dict[str, Any]:
     return record
 
 
+def _enable_legacy_rapidocr_torch_load() -> None:
+    """RapidOCR's PyTorch backend passes weights_only=True on legacy .pth OCR models."""
+    import pickle
+    import torch
+
+    orig_load = torch.load
+    if getattr(orig_load, "_mfrag_legacy_compat", False):
+        return
+
+    def compat_load(*args, **kwargs):
+        try:
+            return orig_load(*args, **kwargs)
+        except pickle.UnpicklingError:
+            if kwargs.get("weights_only") is True:
+                kwargs["weights_only"] = False
+                return orig_load(*args, **kwargs)
+            raise
+
+    compat_load._mfrag_legacy_compat = True  # type: ignore[attr-defined]
+    torch.load = compat_load
+
+
 def run_parse(args: argparse.Namespace) -> None:
     from data_ingestion.docling_processor import DoclingProcessor
     from data_ingestion.s3_figure_uploader import S3FigureUploader
+
+    _enable_legacy_rapidocr_torch_load()
 
     s3_client = boto3.client("s3")
     output_key = processed_key(args.doc_id, args.etag)
@@ -129,7 +154,7 @@ def remove_stale_chunks(client, index: str, doc_id: str, current_ids: List[str])
 
 def run_index(args: argparse.Namespace) -> None:
     from data_ingestion.opensearch_indexer import OpenSearchIndexer
-    from services.common import EMBEDDING_MODEL, index_name, opensearch_client
+    from services.common import EMBEDDING_DIMENSION, EMBEDDING_MODEL, index_name, opensearch_client
 
     s3_client = boto3.client("s3")
     response = s3_client.get_object(Bucket=args.bucket, Key=processed_key(args.doc_id, args.etag))
@@ -143,6 +168,8 @@ def run_index(args: argparse.Namespace) -> None:
         port=443,
         index_name=index_name(),
         embedding_model_name=EMBEDDING_MODEL,
+        embedding_dimension=EMBEDDING_DIMENSION,
+        embedding_region=os.environ.get("AWS_REGION", "ap-southeast-2"),
         device="cpu",
         client=client,
     )

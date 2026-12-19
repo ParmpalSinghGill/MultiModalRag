@@ -1,0 +1,202 @@
+[
+  {
+    "text": "Gender, Age, and Small Business Financial Outcomes\nJPMORGAN CHASE & CO. INSTITUTE\nFebruary 2019",
+    "token_count": 19
+  },
+  {
+    "text": "The global economy has never been more complex, more interconnected, or faster moving. Yet, economists, businesses, nonprofit leaders, and policymakers have lacked access to real-time data and the analytic tools to provide a comprehensive perspective. The results-made painfully clear by the Global Financial Crisis and its aftermath-have been unrealized potential, inequitable growth, and preventable market failures.\nThe JPMorgan Chase Institute is harnessing the scale and scope of one of the world's leading firms to explain the global economy as it truly exists. Its mission is to help decision-makers-policymakers, businesses, and nonprofit leaders-appreciate the scale, granularity, diversity, and interconnectedness of the global economic system and use better facts, timely data, and thoughtful analysis to make smarter decisions to advance global prosperity. Drawing on JPMorgan Chase's unique proprietary data, expertise, and market access, the Institute develops analyses and insights on the inner workings of the global economy, frames critical problems, and convenes stakeholders and leading thinkers.",
+    "token_count": 215
+  },
+  {
+    "text": "The JPMorgan Chase Institute is a global think tank dedicated to delivering data-rich analyses and expert insights for the public good.",
+    "token_count": 26
+  },
+  {
+    "text": "We thank our research team, specifically Beatriz Rache and Olivia Kim, for their hard work and contributions to this research.\nWe are also grateful for the invaluable constructive feedback we received both from internal colleagues and external academic and industry policy experts, including Emma Broming of Premier Quantitative Consulting, Inc., Caroline Bruckner from the American University Kogod School of Business, and Sam Saperstein of JPMorgan Chase & Company. We are deeply grateful for their generosity of time, insight, and support.",
+    "token_count": 106
+  },
+  {
+    "text": "This effort would not have been possible without the diligent and ongoing support of our partners from the JPMorgan Chase Consumer & Community Bank and Corporate Technology teams of data experts, including but not limited to Samuel Assefa, Connie Chen, Anoop Deshpande, Senthilkumar Gurusamy, Ram Mohanraj, Karen Narang, Stella Ng, Ashwin Sangtani, and Subhankar Sarkar. The project, which encompasses far more than the report itself, also received indispensable support from our internal partners in the JPMorgan Chase Institute team members, including Chuin Siang Bu, Elizabeth Ellis, Alyssa Flaschner, Annie Gao, Carlos Grandet, Fiona Greig, Courtney Hacker, Bryan Kim, Sarah Kuehl, Caitlin Legacki, Sruthi Rao, Carla Ricks, Jolie Spiegelman, Gena Stern, Maggie Tarasovitch, Preeti Vaidya, and Chenxi Yu.",
+    "token_count": 197
+  },
+  {
+    "text": "Finally, we would like to acknowledge Jamie Dimon, CEO of JPMorgan Chase & Co., for his vision and leadership in establishing the Institute and enabling the ongoing research agenda. Along with support from across the Firm-notably from Peter Scher, Max Neukirchen, Joyce Chang, Patrik Ringstroem, Lori Beer, and Judy Miller-the Institute has had the resources and support to pioneer a new approach to contribute to global economic analysis and insight.",
+    "token_count": 95
+  },
+  {
+    "text": "For more information about the JPMorgan Chase Institute or this report, please see our website www.jpmorganchaseinstitute.com or e-mail institute@jpmchase.com.",
+    "token_count": 42
+  },
+  {
+    "text": "Diana Farrell Christopher Wheat Chi Mac",
+    "token_count": 6
+  },
+  {
+    "text": "2 Executive Summary 3 Introduction 7 Findings 15 Conclusions and Implications 16 Methodological Appendix 19 References 20 Endnotes 21 Suggested Citation",
+    "token_count": 23
+  },
+  {
+    "text": "The small business sector, comprised of businesses with fewer than 500 employees, makes substantial contributions to overall US economic growth and dynamism. That dynamism is driven by the people who start businesses and grow them, including women who now comprise 36 percent of business owners, up from just 4.6 percent in 1972, and the business owners aged 35-54 who start and own the majority of firms. Understanding their experiences is critical to understanding the financial health of the small business sector.\nThis report focuses on small business financial performance, with a specific emphasis on differences in outcomes by owner age and gender. We leveraged unique, high-frequency transaction data from a sample of 1.3 million small operating businesses to provide insights into small business financial health and performance, including survival, cash liquidity, revenues, and revenue growth.",
+    "token_count": 165
+  },
+  {
+    "text": "- Finding 1: Young and female small business owners are well-represented among firms that grow organically, but underrepresented among firms with external financing.\n- Finding 2: Firms with founders 55 and older are the most likely to survive but are the least likely to have employees.\n- Finding 3: Female-owned firms start with revenues levels 34 percent lower than male-owned firms and have slower revenue growth.\n- Finding 4: New female-owned businesses have 46 percent of the revenues of new male-owned businesses in San Antonio, but 85 percent of the revenues of male-owned businesses in Miami.",
+    "token_count": 122
+  },
+  {
+    "text": "Small business survival alone does not necessarily ensure revenue growth, effective cash flow management, or other indicators of financial health. Young business owners start one third of new firms, and these firms grow quickly if they survive. New firms founded by older business owners are more likely to survive, but they may not be as dynamic: they grow more slowly and are the least likely to hire employees. Women start firms that have 34 percent lower revenues and grow more slowly than those started by men, but these firms are just as likely to survive.\nPredicted probabilities of firm exit, by age of founder\n\nBar chart\nSource: JPMorgan Chase Institute\nMedian within-firm revenue growth during first four years\n\nBar chart",
+    "token_count": 138
+  },
+  {
+    "text": "Icon\nThe 30 million small businesses in the United States are often heralded for the outsized impact they have on the US economy: firms with fewer than 500 employees make up more than 99 percent of all businesses in the country, produce almost half of GDP, and create 65 percent of new jobs. 1 Moreover, the sector has the potential to impact the lives of small businesses owners who are inextricably linked with their businesses. The overwhelming majority of small businesses (80 percent) have no employees at all, and only 7 percent have five or more employees. 2 While the potential for economic impact is impressive, it obscures the lived experience of the typical small business owner, who saw little if any revenue growth in recent years-at most just 1.8 percent, according to our data. 3 Given the sheer number of small businesses, even a very small increase in revenue growth rates could have a large effect on the economy and improve the financial wellbeing of millions of small business owners.",
+    "token_count": 199
+  },
+  {
+    "text": "While the small business sector has the potential to drive both aggregate and broad-based economic growth, its heterogeneity can present challenges to policy makers. Differences in industry, firm age, employer status, and other factors could all affect firm growth trajectories and influence which policy levers to pull for maximum impact. Of particular interest among policy makers and small business advocates is how the gender and age of small business owners affects firm financial health, and what policies might allow small businesses owned by women or young people to make more substantial contributions to overall economic growth. Such interest is well founded. While women's participation as small business owners has grown from just 4.6 percent in 1972 to 36 percent in 2014, 4 they do not own a representative share of small businesses. Some observers of the US economy have expressed concerned that the number of younger people starting businesses has declined in recent years (Kauffman Index of Startup Activity, 2017).",
+    "token_count": 192
+  },
+  {
+    "text": "Do women, young people, or older business owners make different decisions about how to finance their businesses and whether to hire employees? What relationships exist between those decisions and firm growth rates or revenues? Answers to these questions could help advocates develop more effective programs or policies to benefit small business owners as well as determine if existing targeted programs are achieving better business outcomes. 5 With these questions in mind, the JPMorgan Chase Institute examined its small business data asset based on de-identified financial data from 1.3 million small operating businesses that use Chase Business Banking deposit accounts. We analyzed the 3.1 billion transactions associated with these accounts with a specific focus on gender and age as they relate to prevalence, firm size, cash flow, growth, longevity, and other factors. This asset includes a cohort of 138,000 firms founded in 2013, which we could observe over time to determine the longitudinal influence of owner gender and age on the early years of a business. We found that the typical trajectory of small business outcomes differs for each of the demographic categories we analyzed.",
+    "token_count": 211
+  },
+  {
+    "text": "Women, for instance, launch about 30 percent of firms, which start smaller and grow more slowly than firms owned by men, but have similar survival prospects as their male-owned counterparts. Young people under the age of 35 start about one third of new firms, but their businesses tend to exit more quickly than small businesses with older owners. Those that do stay in business are\nmore likely to grow more quickly and achieve smoother cash flow patterns compared to older owners.",
+    "token_count": 92
+  },
+  {
+    "text": "Our sample consists of 1.3 million small operating businesses in metropolitan areas. These firms have Chase Business Banking deposit accounts that were active between October 2012 and February 2018. We also identified a cohort of 138,000 firms founded in 2013, which allows us to compare firms of similar maturity and track their outcomes over time. The appendix provides additional details about the process used to construct these samples.\nOur sample is based on business deposit accounts and not on employment records, 6 which allows our data to provide insights on the vast majority of small businesses that do not have paid employees. The firms in our sample are nevertheless sufficiently formal to have business banking accounts. We do not capture informal businesses that operate only through cash or personal deposit accounts.",
+    "token_count": 145
+  },
+  {
+    "text": "This report focuses on two business owner characteristics: gender and age. While we do not observe legal ownership shares, we do observe one or more natural persons linked to business banking accounts. Through this view, a firm can have more than one owner, and most multi-owner firms have two owners. (See Box 1 for details about multi-owner firms.) To simplify the analysis of business outcomes by owner gender, we limited the sample for these analyses to firms with one owner. Gender could not be determined for over a third of our cohort sample, and those firms were excluded from the gender analyses. (Box 2 summarizes the characteristics for firms with unknown gender.)\nIn our analyses of business outcomes by owner age, we used the youngest owner's age when there were multiple owners, which allows us to address research questions about the prevalence of young business owners. Our results are not sensitive to this age assumption. We were able to identify owner age for nearly all firms in our sample.",
+    "token_count": 201
+  },
+  {
+    "text": "In our cohort of approximately 138,000 firms founded in 2013, 23 percent had more than one owner. Out of the firms with more than one owner, 86 percent had two owners and the remainder had three or more owners.\nThe overall gender composition could not be determined for 62 percent of multiple owner firms (e.g., only one of the two owners had known gender). Among multiple owner firms where gender composition could be determined, 9 percent were majority female-owned (i.e., women comprised more than 50 percent of owners), 41 percent were majority male-owned, and the remaining 50 percent were owned equally by men and women. All analyses of business owner genders in this report is conducted on a sub-sample of firms owned by one woman or one man.",
+    "token_count": 160
+  },
+  {
+    "text": "Firms with young owners are more likely to have more than one owner. In our cohort, 30 percent of firms with owners under age 35 had multiple owners, compared to 22 percent of firms with owners between 35 and 54 and 15 percent of firms with owners aged 55 and over. Among firms with multiple owners, the median age difference between the oldest and the youngest owner was four years.",
+    "token_count": 77
+  },
+  {
+    "text": "Gender could be determined for 64 percent of the singleowner firms in the 2013 cohort, leaving 36 percent with unidentified gender. In this group with unknown gender, 17 percent were in retail, 15 percent were in construction, and another 13 percent were in other professional services. Since women are more likely to own retail businesses, and men are more likely to own construction businesses, it is difficult to ascertain whether this group would have a larger share of female-owned firms than the group of firms for which gender could be determined.",
+    "token_count": 107
+  },
+  {
+    "text": "Small businesses with owners of unknown gender appear to have distinct operating characteristics. Thirty-nine percent of the 2013 cohort does not survive four years, compared to about 30 percent of those owned by a man or a woman. The median first-year revenues for this group is $70,000, about 40 percent higher than female-owned firms and 7 percent lower than male-owned firms. Firms in this group also exhibit higher revenue growth rates than female-owned firms and very similar to male-owned firms, with a median of 15.9 percent in the second year and 4.9 percent in the third year.\nOur analyses of small business owners' gender exclude firms where the gender of the owner is unknown. However, these firms are included in our analyses of owner ages.",
+    "token_count": 156
+  },
+  {
+    "text": "Small business ownership varies by both gender and age. Moreover, the distribution of owners that start new firms in each year can differ from the distribution of owners of all firms operating in each year. Founders under the age of 35, most of whom are part of the millennial generation, started about one third of new firms between 2013 and 2017, 7 and their share of the total number of new firms increased slightly over this period, as shown in Figure 1. The share of new firms started by younger owners is proportional to their 30 percent share of the adult population during this period. 8\nOne advantage of our data is that it illustrates the dynamics of small business ownership over time. In particular, the share of new firms started by young founders is substantially larger than the share of all firms owned by younger owners in any given year, which was between 13 percent and 19 percent.",
+    "token_count": 173
+  },
+  {
+    "text": "The difference between the share of young founders and the share of young owners offers perspective on previous research showing that millennials are less likely to be self-employed than members of previous generations. Wilmoth (2016) found that less than 4 percent of millennials at age 30 were self-employed, compared to 5.4 percent for Generation X, and 6.7 percent for baby boomers at the same age. 9 Our data also suggest a comparatively low share of small business ownership among owners under 35, but illustrate that the share of younger small business founders is substantially higher than it might appear from observing the share of owners by age in any given year.\nFigure 1 also shows that prime-aged business owners between the ages of 35 and 54 started and owned the majority of all firms. This is consistent with research showing that founders are typically in their 40s (Azoulay et al., 2018). Business owners aged 55 and over start about 15 percent of new firms but own up to a third of all firms.",
+    "token_count": 206
+  },
+  {
+    "text": "Some of the difference between the age distribution of founders of new firms and that of all firms is related to the fact that business owners mature along with their firms, and thus young founders become prime-aged business owners, and prime-aged small business founders become older business owners over time. The difference also reflects lower survival rates for younger small business owners, which we explore further in Finding Two.\nWomen founded between 29 percent and 32 percent of new firms in each year. Women also owned about the same share of all firms during this period, as shown in Figure 2. Due to methodological differences (see Boxes 1 and 2), these shares are lower than some benchmarks, which estimate that femaleowned businesses comprise 36 percent of firms (McManus, 2017). Other studies found that 20 percent of small employer firms are majority female-owned (Federal Reserve, 2017b). Our results are consistent with other estimates in which women own a minority of businesses.\nFigure 1: Age distributions of small business owners\n\nBar chart",
+    "token_count": 205
+  },
+  {
+    "text": "Figure 2: Gender distributions of small business owners\n\nBar chart\nWe also find substantial differences in the gender and age of owners by industry. Figure 3 shows ownership across industries in 2017 based on owner gender and age. The left panel shows the gender breakdown for firms with one owner, and the right shows the owner age breakdown for all firms. Women were more likely than men to own small businesses in service industries, owning over half of the small businesses in personal services, as well as a large share of firms in health care services and retail. Men, in contrast, dominated the construction, metal and machinery, and high-tech manufacturing industries.\nFigure 3: Gender and age distributions by industry, 2017\n\nBar chart\nSource: JPMorgan Chase Institute",
+    "token_count": 146
+  },
+  {
+    "text": "Younger business owners were more likely to operate firms in personal services, retail, and restaurants. The top three industries with the largest shares of business owners aged 55 and over are metal and machinery, high-tech manufacturing, and real estateall industries that are more capital intensive. Below, we explore the relationship between owner demographics, industry, and business outcomes.",
+    "token_count": 70
+  },
+  {
+    "text": "Young and female small business owners are well-represented among firms that grow organically, but underrepresented among firms with external financing.\nIn a prior study, we introduced a new segmentation of the small business sector which highlighted the variations in dynamism, size, and complexity exhibited by small businesses (see Box 3). One of insights from this analysis was that many firms grow organically rather than through external finance-after four years, these organic growth firms generated the majority of the cohort's aggregate revenues and payroll (Farrell et al., 2018).",
+    "token_count": 116
+  },
+  {
+    "text": "We previously developed a segmentation of the small business sector based on distinctions in employer status, growth potential, and financing utilization among firms in their first few years of operation (Farrell et al., 2018). Specifically, we treated growth potential and employment status as first-order distinctions, but widened our lens on growth potential to identify not only a small segment of financed growth firms that leverage external capital to grow, but also a much larger segment of organic growth firms that may achieve similar growth rates without depending on external financing at all or to as large of an extent. Our previous report included details and fictional examples that illustrate the four mutually exclusive segments, but we summarize their characteristics here.\nGeographical map",
+    "token_count": 140
+  },
+  {
+    "text": "Financed growth - These firms engage in financial behaviors consistent with the intention to make early investments in assets that would serve as the basis for a scale-based competitive advantage (e.g., investments in technology, brand, learning curve, or customer networks). Specifically, we identify a firm as a member of the financed growth segment if it has at least $400,000 in financing cash inflows during its first year-a level consistent with financing amounts used by small businesses that take in investment capital. 10\nSource: JPMorgan Chase Institute",
+    "token_count": 110
+  },
+  {
+    "text": "Organic growth - Firms in this segment also have growth intentions, but they primarily attain that growth organically out of operating profits rather than through the use of external financing. In order to capture both firms that intend to grow and succeed and those that intend to grow but fail, we leverage post hoc observations of revenue growth and define this segment as those firms with less than $400,000 in financing cash inflows in their first year that either achieve average revenue growth of at least 20 percent per year from their first year to their fourth year, or those that see revenue declines of at least 20 percent per year. We also include firms that exit prior to four years that average above 20 percent revenue growth or 20 percent revenue declines per year prior to exit.",
+    "token_count": 150
+  },
+  {
+    "text": "Stable small employer - Firms in this segment are less dynamic: they are in neither the financed growth nor the organic growth segments and likely have a stable growth strategy and a business model premised on the employment of others. We define stable small employers as those firms that have electronic payroll outflows in six months or more of their first year. To capture larger small employers who do not use electronic payroll, we also include firms that have over $500,000 in expenses in their first year-approximately equivalent to payroll expenses for ten employees-in this segment. 11\nStable micro - Firms in this segment have either no or very few employees and do not exhibit behaviors consistent with growth intentions. We define the stable micro segment as containing those businesses that do not have electronic payroll outflows for six months of their first year and have less than $500,000 in expenses.",
+    "token_count": 173
+  },
+  {
+    "text": "Figure 4 shows the owner gender and age composition of each of these key small business segments for firms founded in 2013. Twenty-nine percent of firms in the cohort were founded by one woman, compared to 71 percent which were founded by one man. The same gender composition is evident in the organic growth segment. Relative to their share in the cohort, female-owned firms were underrepresented in the financed growth and stable small employer segments.\nFigure 4: Gender and age distributions by small business segment\n\nBar chart\nSource: JPMorgan Chase Institute\nYounger owners, under age 35, founded 31 percent of new firms in 2013 and comprised about one third of organic growth firms, suggesting that this group is well-represented in this dynamic segment. However, young owners are underrepresented in the other segments, including stable small employer and financed growth.",
+    "token_count": 170
+  },
+  {
+    "text": "Owners aged 35 to 54 founded 53 percent of firms in our cohort. These prime working-age individuals are materially overrepresented among small business founders, given that they represented only 35 percent of the adult civilian noninstitutional population in 2013. In contrast, older business owners, 55 and over, founded 15 percent of firms but comprised 35 percent of adults. Notably, firms owned by older owners made up 18 percent of financed growth firms. They were also more likely to be in the stable small employer and stable micro segments.\nThe segmentation combines several firm characteristics into a profile that reflects small business outcomes. The characteristics of owners supplement this perspective. In the subsequent findings, we examine more specific aspects of business outcomes and their relationship to owner age and gender.",
+    "token_count": 156
+  },
+  {
+    "text": "The exit of existing firms is an important part of business dynamism, since resources devoted to failing firms can be reallocated to new firms. However, survival alone does not guarantee that a firm will achieve other favorable outcomes such as hiring employees or achieving more regular cash flows. Indeed, we find nonintuitive connections between age, gender, and firm survival, regular cash flows, and hiring.",
+    "token_count": 81
+  },
+  {
+    "text": "We estimated the probability of firm exit during the critical early years, as exit rates typically decline as firms mature. 12 Our models estimated the effect of owner gender and age on the likelihood of exit in the next year while controlling for other firm characteristics, such as employer status and industry (see appendix for regression results). We found that older founders in our sample have the highest survival rates. This may be because older founders could have a longer history of prior work experience, and such experience can help them survive the critical early years. Moreover, older founders may also have a network of potential clients or personal assets that could provide initial funding or cash buffers.",
+    "token_count": 130
+  },
+  {
+    "text": "Figure 5 compares the predicted exit probabilities of a hypothetical firm founded by a 30-, 45-, or 60-year-old. A typical firm founded by a 30-year-old has an 11.1 percent predicted probability of exiting after its first year. In comparison, the same firm founded by a 45-year-old has a 9.6 percent probability of exiting during that same time frame, and one founded by a 60-year-old has an 8.2 percent probability of doing so. In subsequent years, this gap diminishes but remains statistically significant.\nIn contrast, we found no statistically significant difference in the probability of firm exit for a firm owned by a man compared to the same firm owned by a woman.\nFigure 5: Predicted probabilities of firm exit within the next year, for a hypothetical firm founded by a 30-, 45-, and 60-year-old\n\nBar chart\nSource: JPMorgan Chase Institute",
+    "token_count": 197
+  },
+  {
+    "text": "Figure 6: Share of 2013 cohort that are employers in year 3\n\nBar chart\nNote: \"All firms in cohort\" includes businesses with multiple owners.\nSource: JPMorgan Chase Institute\nEach of the explanatory variables in our modelemployer status, the number of cash buffer days, and the cash flow pattern experienced during a year-not only helps explain exits but also describes other business outcomes.\nFor instance, employer firms typically exit less frequently than nonemployer firms (Farrell et al., 2018). However, Figure 6 shows that only 6 percent of firms with older owners were employers, nearly two percentage points lower than the share of employer firms in the cohort. Despite having the lowest share of employers, firms with owners 55 and over were the most likely to survive.",
+    "token_count": 162
+  },
+  {
+    "text": "Cash buffer days-the number of days during which a firm could cover its typical outflows in the event of a total disruption to revenues-is another factor in firm survival, as it measures the ability of a small business to withstand emergencies using cash balances (Farrell and Wheat, 2016). In our regression results, one extra cash buffer day reduces the probability of exit the following year. The effect is small but statistically significant.\nFigure 7 shows the median cash buffer days in the cohort's third year of operations by demographic group. Female-owned firms typically held 15 cash buffer days, compared to 13 days for male-owned firms. Lower outflows or higher balances could result in more cash buffer days. Women have both lower outflows and lower balances, but they are nevertheless more conservative in maintaining their cash buffer.",
+    "token_count": 171
+  },
+  {
+    "text": "Firms founded by owners 55 and older held 17 cash buffer days, compared to 12 days held by owners younger than 35. Older owners typically had balances of nearly $5,600 and daily outflows of over $300, while the under 35 group had balances of over $4,000 and daily outflows of over $300. Although older owners had similar outflows, they held more cash, and their larger cash buffers may help their firms survive.\nManaging cash flows is also important to small business survival and growth. In the Survey of Business Owners, 20 percent cited cash flows among the reasons why their business ceased operations. 13 We previously identified seven cash flow patterns (see Box 4), and showed that firms experiencing relatively irregular patterns exited at higher rates than those exhibiting more regular patterns, and that new firms either achieved more stable and regular cash flow patterns over time or exited (Farrell et al., 2018).",
+    "token_count": 189
+  },
+  {
+    "text": "Figure 7: Median cash buffer days in year 3 for the 2013 cohort\n\nBar chart\nNote: \"All firms in cohort\" includes businesses with multiple owners.\nSource: JPMorgan Chase Institute",
+    "token_count": 39
+  },
+  {
+    "text": "In order to describe empirically the cash flow management problems facing each small business, we developed measures to quantify the irregularity of revenues and expenses with respect to dollar amounts and timing and to gauge the use of financing. Using clustering techniques, we identified seven cash flow patterns experienced by small businesses. A firm can experience different patterns over the course of its lifecycle (Farrell et al., 2018).\nThe four more regular patterns:\n1. Regular weekly: Larger revenues and expenses occur with weekly frequency, with little deviation in amount or timing.\n2. Regular weekly + financing: Very similar to cluster 1, only with high utilization of financing.\n3. Semimonthly revenues: Larger revenues occur about twice a month, while expenses are paid about weekly.\n4. Semimonthly revenues + financing: Very similar to cluster 3, only with high utilization of financing.\nThe three less regular patterns are each distinguished by particularly high irregularity in one area:",
+    "token_count": 191
+  },
+  {
+    "text": "5. Erratic timing: Although the cash flow amounts do not show particular volatility, their timing is very inconsistent.\n6. Volatile expenses: Expenses are more volatile than revenues, while the reverse is true for most other firms.\n7. Sporadic revenues: Revenues are particularly infrequent, about once every 7 weeks, and the amount varies greatly. Financing is heavily utilized.\nAnalyzing the interaction between cash flow patterns and owner demographics shows that in the first year, the distribution of cash flow patterns did not differ by either owner gender or age group: about 30 percent of firms experienced one of the three relatively irregular cash flow patterns. However, not every demographic group transitioned out of these irregular patterns at the same rate.",
+    "token_count": 143
+  },
+  {
+    "text": "Although firms founded by older owners were more likely to survive four years, 41 percent of surviving firms did not transition from a more irregular cash flow pattern to a more regular one. In contrast, among firms with founders under the age of 35, less than 33 percent of surviving firms that had experienced irregular cash flow patterns in their first year were still in an irregular cash flow pattern in the fourth year.\nAn irregular cash flow pattern is not inherently worse than a more regular one, and such differences could simply reflect the types of small businesses older owners start. However, it could also be that older owners are more able to use personal assets to smooth irregular cash flows during the initial years. There were no differences in the transitions from irregular to more regular cash flow patterns between firms owned by men and women.\nFigure 8: Share of surviving firms that continue to have irregular cash flow patterns in year 4\n\nBar chart\nSource: JPMorgan Chase Institute",
+    "token_count": 185
+  },
+  {
+    "text": "The typical small business founded by a woman is smaller than one founded by a man, and that difference persists over time. Figure 9 shows that the median revenue in the first year was nearly $50,000 for female-owned small businesses, compared to over $75,000 for male-owned small businesses, a difference of 34 percent. This differential persists even as firms exit and surviving firms grow. In the fourth year, median revenues for a firm owned by a woman is almost $68,000, compared to $104,000 for one owned by a man.\nThe differences in median first-year revenues by age group were less pronounced. The typical firm founded by business owners 55 and over generated $83,000 in first-year revenues, just 6 percent higher than first-year revenues of prime-age founded firms, and 24 percent higher than firms founded by young owners.",
+    "token_count": 179
+  },
+  {
+    "text": "Figure 9: Median revenues for small businesses in the 2013 cohort, by gender and year\n\nBar chart\nRevenue growth over time does not narrow the size gap between female- and male-owned firms. Figure 10 shows revenue growth rates for the 2013 cohort, by year of operations. For each demographic group, the percentage change in revenues from the first year to the second was greater than changes in subsequent years, suggesting that new firms see high initial growth followed by slower growth. However, these growth rates differ by demographic groups. Typical new firms founded by one woman grew 13.3 percent between the first and second year, compared to typical firms owned by one man, which grew at 15.4 percent. Firms founded by younger owners started smaller but grew faster than those of their older counterparts-24. 7 percent for young owners compared to 6.7 percent for older business owners.",
+    "token_count": 175
+  },
+  {
+    "text": "The different concentrations of female-owned firms by industry, as shown in Figure 3, might appear to offer an explanation for owner gender differences in median revenues. However, industry alone cannot explain the lower revenue levels of female-owned firms. Figure 11 illustrates the percentage differences in first-year median revenues by industry. For example, the typical restaurant founded by a woman had 38 percent lower revenues in the first-year than one founded by a man. The differential tended to be higher in service industries, such as health care services, 14 and other sectors with large shares of female-owned firms, such as retail. In three male-dominated industries-high-tech manufacturing, construction, and metal and machinery-the relatively few femaleowned firms had larger first-year median revenues than male-owned firms.\nFigure 10: Median within-firm revenue growth, 2013 cohort\n\nBar chart\nNote: \"All firms in cohort\" includes businesses with multiple owners.\nSource: JPMorgan Chase Institute",
+    "token_count": 198
+  },
+  {
+    "text": "Figure11: Gap in first-year median revenues between femaleand male-owned firms, by industry\n\nBar chart\nSource: JPMorgan Chase Institute\nFigure 12: Median revenue in the first year, by age group and industry\nFigure 13: Distribution of first-year revenues for femaleand male-owned small businesses\n\nBar chart\nFirms with young owners under age 35 typically have lower first-year revenues than firms with older owners, but the difference is not always large. Figure 13 shows the median first-year revenues by industry and founder age group. Firms founded by older business owners, aged 55 and over, have the highest first-year revenues in most industries, but not high-tech services, high-tech manufacturing, or metal and machinery.",
+    "token_count": 147
+  },
+  {
+    "text": "Given our finding that female-owned small businesses generate lower revenue levels than men in most industries, we wanted to explore how the combination of observable firm and owner characteristics affected firm revenue levels. To do so, we conducted a counterfactual analysis of first-year revenues for female-owned firms compared to male-owned firms, in order to estimate the revenues a femaleowned firm would generate if it were owned by a man.",
+    "token_count": 89
+  },
+  {
+    "text": "First we examined the distribution of revenues for female- and male-owned firms-this provides a more comprehensive view than medians. Figure 13 shows that the observed distribution of first-year revenues 15 for female-owned firms lies to the left of the distribution for maleowned firms-the share of male-owned businesses with revenues in excess of any given dollar amount always exceeds the comparable share of female-owned businesses. For example, Figure 13 shows that 18 percent of male-owned firms had revenue exceeding $150,000, while only 15 percent of female-owned firms had revenues greater than that level.\nWe then computed counterfactual revenues across the entire range of revenues. One advantage of this type of analysis is that it allows for the possibility of different gender effects for different revenue levels. The revenue differential between the smallest female- and male-owned firms may be wider or narrower than between the largest (see appendix for further details).",
+    "token_count": 190
+  }
+]

@@ -20,5 +20,5 @@ COPY services/ services/
 
 RUN useradd --system --uid 10001 --create-home app && chown -R app /opt/models
 USER 10001
-ENV HF_HUB_OFFLINE=1
+ENV HF_HUB_OFFLINE=1 TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
 ENTRYPOINT ["python", "-m", "services.worker"]

@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-11-28T11:43:13.306171+00:00",
+  "num_questions": 1,
+  "questions_file": "/media/parmpal/Data/Codes/VibeCoding/Rags/MultiFormatRag/data/finance/metadata/selected_questions_5.json",
+  "s3_bucket": "mfrag-prod-documents-177036897291",
+  "api_url": "https://3zo5q5yf4a.execute-api.ap-southeast-2.amazonaws.com",
+  "region": "ap-southeast-2",
+  "results": [
+    {
+      "question_number": 1,
+      "question_idx": 0,
+      "document_id": "3152577",
+      "question": "What is the variation in revenue growth between younger and senior business founders during the early years for those in the 2013 group?",
+      "ground_truth_answer": "Firms founded by younger owners in the 2013 group grew 24.7% between the first and second year, compared to 6.7% for senior business owners.",
+      "http_status": 502,
+      "client_elapsed_ms": 3740.5,
+      "response": {
+        "detail": "Answer generation failed"
+      }
+    }
+  ]
+}

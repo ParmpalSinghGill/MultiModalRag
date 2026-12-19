@@ -1,0 +1,396 @@
+{
+  "generated_at_utc": "2026-12-19T09:05:35.455959+00:00",
+  "num_questions": 5,
+  "questions_file": "/media/parmpal/Data/Codes/VibeCoding/Rags/MultiFormatRag/data/finance/metadata/selected_questions_5.json",
+  "s3_bucket": "mfrag-prod-documents-177036897291",
+  "api_url": "https://3zo5q5yf4a.execute-api.ap-southeast-2.amazonaws.com",
+  "region": "ap-southeast-2",
+  "results": [
+    {
+      "question_number": 1,
+      "question_idx": 0,
+      "document_id": "3152577",
+      "question": "What is the variation in revenue growth between younger and senior business founders during the early years for those in the 2013 group?",
+      "ground_truth_answer": "Firms founded by younger owners in the 2013 group grew 24.7% between the first and second year, compared to 6.7% for senior business owners.",
+      "http_status": 200,
+      "client_elapsed_ms": 2457.4,
+      "response": {
+        "question": "What is the variation in revenue growth between younger and senior business founders during the early years for those in the 2013 group?",
+        "answer": "The variation in revenue growth between younger and senior business founders during the early years for those in the 2013 cohort is as follows:\n\n- Younger owners (under the age of 35) started their firms with a median revenue growth of 24.7 percent between the first and second year.\n- Senior owners (older counterparts) had a median revenue growth of 6.7 percent between the first and second year.\n\nThis indicates that firms founded by younger owners grew significantly faster than those founded by older owners during the early years. \n\n[Doc 3152577, Page 14]",
+        "model_id": "amazon.nova-lite-v1:0",
+        "model_name": "Amazon Nova Lite",
+        "cache_hit": false,
+        "retrieval_latency_ms": 375.18,
+        "generation_latency_ms": 678.01,
+        "total_latency_ms": 1053.3,
+        "sources": [
+          {
+            "chunk_id": "3152577_chunk_0045",
+            "document_id": "3152577",
+            "page_numbers": [
+              14
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 31.8794
+          },
+          {
+            "chunk_id": "3152577_chunk_0022",
+            "document_id": "3152577",
+            "page_numbers": [
+              7
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 26.3441
+          },
+          {
+            "chunk_id": "3152577_chunk_0021",
+            "document_id": "3152577",
+            "page_numbers": [
+              6
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 24.1788
+          },
+          {
+            "chunk_id": "3152577_chunk_0035",
+            "document_id": "3152577",
+            "page_numbers": [
+              11
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 24.0079
+          }
+        ],
+        "usage": {
+          "input_tokens": 1120,
+          "output_tokens": 128,
+          "total_tokens": 1248,
+          "estimated_cost_usd": 9.8e-05
+        },
+        "doc_filter": "3152577",
+        "error": null
+      }
+    },
+    {
+      "question_number": 2,
+      "question_idx": 1,
+      "document_id": "6002966",
+      "question": "In the context of WAM Active's financials, how does the NTA before tax differ between June 2021 and the previous month, May 2021?",
+      "ground_truth_answer": "The NTA before tax in June 2021 was 101.84c, compared to 101.65c in May 2021, showing an increase of 0.19c.",
+      "http_status": 200,
+      "client_elapsed_ms": 2354.43,
+      "response": {
+        "question": "In the context of WAM Active's financials, how does the NTA before tax differ between June 2021 and the previous month, May 2021?",
+        "answer": "Based on the provided excerpts from Document 6002966, the Net Tangible Asset (NTA) before tax for WAM Active in June 2021 and May 2021 are as follows:\n\n- **June 2021, NTA before tax = 144.01c** [Doc 6002966, Page 5]\n- **May 2021, NTA before tax = 143.35c** [Doc 6002966, Page 5]\n\nThe NTA before tax decreased slightly from May 2021 to June 2021. Specifically, it decreased by **0.66 cents per share** (143.35c - 144.01c). \n\nTherefore, the NTA before tax for WAM Active in June 2021 was lower than in May 2021.",
+        "model_id": "amazon.nova-lite-v1:0",
+        "model_name": "Amazon Nova Lite",
+        "cache_hit": false,
+        "retrieval_latency_ms": 181.51,
+        "generation_latency_ms": 813.58,
+        "total_latency_ms": 995.19,
+        "sources": [
+          {
+            "chunk_id": "6002966_chunk_0038",
+            "document_id": "6002966",
+            "page_numbers": [
+              5
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 46.2168
+          },
+          {
+            "chunk_id": "6002966_chunk_0090",
+            "document_id": "6002966",
+            "page_numbers": [
+              9
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 45.3479
+          },
+          {
+            "chunk_id": "6002966_chunk_0049",
+            "document_id": "6002966",
+            "page_numbers": [
+              6
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 44.0276
+          },
+          {
+            "chunk_id": "6002966_chunk_0100",
+            "document_id": "6002966",
+            "page_numbers": [
+              10
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 40.4642
+          }
+        ],
+        "usage": {
+          "input_tokens": 1228,
+          "output_tokens": 211,
+          "total_tokens": 1439,
+          "estimated_cost_usd": 0.000124
+        },
+        "doc_filter": "6002966",
+        "error": null
+      }
+    },
+    {
+      "question_number": 3,
+      "question_idx": 2,
+      "document_id": "5510314",
+      "question": "In the World Political Economy blog, which economic concern is tied to the concept of 'Regulatory Expansion' as it pertains to global political and economic discussions?",
+      "ground_truth_answer": "Regulatory Expansion is an economic concern tied to the concept of increased government regulations and their impact on global political and economic discussions, as highlighted in the World Political Economy blog.",
+      "http_status": 200,
+      "client_elapsed_ms": 2050.12,
+      "response": {
+        "question": "In the World Political Economy blog, which economic concern is tied to the concept of 'Regulatory Expansion' as it pertains to global political and economic discussions?",
+        "answer": "In the World Political Economy blog, the economic concern tied to the concept of 'Regulatory Expansion' pertains to the analysis of how regulatory changes impact global political and economic landscapes. This is highlighted in the excerpt from Document 5510314, Page 15:\n\n\"Naturally, World Political Economy examines issues of politics and economics around the world, though its home base is clearly the United States. It presents quick analysis on varied political and economic issues and attempts to maintain some level of political objectivity despite injecting the posts with the writers' opinions.\n- Econ Highlight: Regulatory Expansion\" [Doc 5510314, Page 15].",
+        "model_id": "amazon.nova-lite-v1:0",
+        "model_name": "Amazon Nova Lite",
+        "cache_hit": false,
+        "retrieval_latency_ms": 195.42,
+        "generation_latency_ms": 575.91,
+        "total_latency_ms": 771.43,
+        "sources": [
+          {
+            "chunk_id": "5510314_chunk_0091",
+            "document_id": "5510314",
+            "page_numbers": [
+              15
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 47.1373
+          },
+          {
+            "chunk_id": "5510314_chunk_0094",
+            "document_id": "5510314",
+            "page_numbers": [
+              16
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 31.0028
+          },
+          {
+            "chunk_id": "5510314_chunk_0031",
+            "document_id": "5510314",
+            "page_numbers": [
+              6
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 27.3821
+          },
+          {
+            "chunk_id": "5510314_chunk_0090",
+            "document_id": "5510314",
+            "page_numbers": [
+              15
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 24.0659
+          }
+        ],
+        "usage": {
+          "input_tokens": 932,
+          "output_tokens": 139,
+          "total_tokens": 1071,
+          "estimated_cost_usd": 8.9e-05
+        },
+        "doc_filter": "5510314",
+        "error": null
+      }
+    },
+    {
+      "question_number": 4,
+      "question_idx": 3,
+      "document_id": "4119285",
+      "question": "In what way did the ratio of the US federal budget shortfall to GDP shift between 1980 and 2020 as outlined in the Bruderman report?",
+      "ground_truth_answer": "The federal budget deficit as a percentage of GDP fluctuated, with notable decreases during the early 1990s, early 2000s, and a significant dip around 2020. The deficit decreased notably around 2020 due to economic factors and government actions during the pandemic.",
+      "http_status": 200,
+      "client_elapsed_ms": 1943.49,
+      "response": {
+        "question": "In what way did the ratio of the US federal budget shortfall to GDP shift between 1980 and 2020 as outlined in the Bruderman report?",
+        "answer": "The provided documents do not contain sufficient information to answer the question regarding the shift in the ratio of the US federal budget shortfall to GDP between 1980 and 2020 as outlined in the Bruderman report. The excerpts provided focus on the period post-2009 and do not include historical data or trends from 1980 to 2020.",
+        "model_id": "amazon.nova-lite-v1:0",
+        "model_name": "Amazon Nova Lite",
+        "cache_hit": false,
+        "retrieval_latency_ms": 155.77,
+        "generation_latency_ms": 429.86,
+        "total_latency_ms": 585.73,
+        "sources": [
+          {
+            "chunk_id": "4119285_chunk_0033",
+            "document_id": "4119285",
+            "page_numbers": [
+              6
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 28.9771
+          },
+          {
+            "chunk_id": "4119285_chunk_0035",
+            "document_id": "4119285",
+            "page_numbers": [
+              7
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 23.4759
+          },
+          {
+            "chunk_id": "4119285_chunk_0036",
+            "document_id": "4119285",
+            "page_numbers": [
+              7
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 23.2108
+          },
+          {
+            "chunk_id": "4119285_chunk_0040",
+            "document_id": "4119285",
+            "page_numbers": [
+              7
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 22.5264
+          }
+        ],
+        "usage": {
+          "input_tokens": 1125,
+          "output_tokens": 81,
+          "total_tokens": 1206,
+          "estimated_cost_usd": 8.7e-05
+        },
+        "doc_filter": "4119285",
+        "error": null
+      }
+    },
+    {
+      "question_number": 5,
+      "question_idx": 4,
+      "document_id": "6077605",
+      "question": "What impact do alterations in mating patterns and distribution shifts have on the Gini index and Lorenz curves for income disparity in the years 1960 and 2005?",
+      "ground_truth_answer": "In 2005, changing from assortative to random mating results in a significant drop in the Gini coefficient from 0.43 to 0.34, indicating reduced income inequality. However, in 1960, the change to random mating only slightly reduces the Gini coefficient from 0.34 to 0.33, showing minimal impact on income inequality. These differences are due to changes in marginal distributions and increased assortative mating over time.",
+      "http_status": 200,
+      "client_elapsed_ms": 3068.28,
+      "response": {
+        "question": "What impact do alterations in mating patterns and distribution shifts have on the Gini index and Lorenz curves for income disparity in the years 1960 and 2005?",
+        "answer": "The impact of alterations in mating patterns and distribution shifts on the Gini index and Lorenz curves for income disparity in the years 1960 and 2005 can be summarized as follows:\n\n1. **1960**:\n   - **Gini Coefficient**: The Gini coefficient for 1960 is 0.34. When the observed assortative matching pattern is replaced with a random matching pattern, the Gini coefficient drops slightly to 0.33. This change is not significant, as indicated by the minimal shift in the Lorenz curve.\n   - **Lorenz Curve**: The Lorenz curve for 1960 shows a slight shift when moving from assortative matching to random matching, but the change is not noticeable. This is evident from the minimal impact on the Gini coefficient.\n\n2. **2005**:\n   - **Gini Coefficient**: The Gini coefficient for 2005 is 0.43. When the observed assortative matching pattern is replaced with a random matching pattern, the Gini coefficient drops significantly to 0.34. This indicates a marked impact on income distribution.\n   - **Lorenz Curve**: The Lorenz curve for 2005 shows a noticeable shift when moving from assortative matching to random matching. This shift is illustrated in the left-hand-side panel of Figure 3, which shows the Lorenz curve moving in, reflecting a reduction in income inequality.\n\n**Explanation**:\n- The reason the experiment affects the Lorenz curve for 2005 but not 1960 is likely due to the greater degree of income polarization and wage changes across individuals in 2005 compared to 1960. The change in wages across individuals is identified as the primary driver of the increase in income inequality from 1960 to 2005.\n\n**References**:\n- [Doc 6077605, Page 3] for the initial Gini coefficients and Lorenz curves for 1960 and 2005.\n- [Doc 6077605, Page 4] for the counterfactual experiment results and the impact on the Gini coefficient and Lorenz curve for 2005.",
+        "model_id": "amazon.nova-lite-v1:0",
+        "model_name": "Amazon Nova Lite",
+        "cache_hit": false,
+        "retrieval_latency_ms": 161.32,
+        "generation_latency_ms": 1576.26,
+        "total_latency_ms": 1737.67,
+        "sources": [
+          {
+            "chunk_id": "6077605_chunk_0023",
+            "document_id": "6077605",
+            "page_numbers": [
+              4
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 42.5568
+          },
+          {
+            "chunk_id": "6077605_chunk_0021",
+            "document_id": "6077605",
+            "page_numbers": [
+              3,
+              4
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 38.7571
+          },
+          {
+            "chunk_id": "6077605_chunk_0020",
+            "document_id": "6077605",
+            "page_numbers": [
+              3
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 31.8005
+          },
+          {
+            "chunk_id": "6077605_chunk_0022",
+            "document_id": "6077605",
+            "page_numbers": [
+              4
+            ],
+            "content_type": "text_or_table",
+            "neural_class": null,
+            "caption": null,
+            "image_s3_url": null,
+            "score": 30.6437
+          }
+        ],
+        "usage": {
+          "input_tokens": 1107,
+          "output_tokens": 479,
+          "total_tokens": 1586,
+          "estimated_cost_usd": 0.000181
+        },
+        "doc_filter": "6077605",
+        "error": null
+      }
+    }
+  ]
+}

@@ -52,6 +52,8 @@ class MultimodalRAGPipeline:
         opensearch_client: Optional[Any] = None,
         redis_ssl: bool = False,
         redis_password: Optional[str] = None,
+        embedding_model_name: str = "amazon.titan-embed-text-v2:0",
+        embedding_dimension: int = 512,
     ):
         print("=" * 76)
         print("🚀 INITIALIZING MULTIMODAL RAG PIPELINE")
@@ -72,6 +74,9 @@ class MultimodalRAGPipeline:
             host=opensearch_host,
             port=opensearch_port,
             index_name=index_name,
+            embedding_model_name=embedding_model_name,
+            embedding_dimension=embedding_dimension,
+            embedding_region=region_name,
             client=opensearch_client,
         )
 

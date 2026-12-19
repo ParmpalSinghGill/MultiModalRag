@@ -10,17 +10,13 @@ locals {
 }
 
 resource "aws_s3_bucket" "documents" {
-  bucket = local.buckets.documents
-  lifecycle {
-    prevent_destroy = true
-  }
+  bucket        = local.buckets.documents
+  force_destroy = true
 }
 
 resource "aws_s3_bucket" "backups" {
-  bucket = local.buckets.backups
-  lifecycle {
-    prevent_destroy = true
-  }
+  bucket        = local.buckets.backups
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_versioning" "documents" {
@@ -233,7 +229,7 @@ resource "aws_dynamodb_table" "documents" {
   billing_mode                = "PAY_PER_REQUEST"
   hash_key                    = "pk"
   range_key                   = "sk"
-  deletion_protection_enabled = true
+  deletion_protection_enabled = false
 
   attribute {
     name = "pk"
@@ -253,9 +249,6 @@ resource "aws_dynamodb_table" "documents" {
   server_side_encryption {
     enabled     = true
     kms_key_arn = aws_kms_key.main.arn
-  }
-  lifecycle {
-    prevent_destroy = true
   }
 }
 
@@ -264,7 +257,7 @@ resource "aws_dynamodb_table" "control" {
   billing_mode                = "PAY_PER_REQUEST"
   hash_key                    = "pk"
   range_key                   = "sk"
-  deletion_protection_enabled = true
+  deletion_protection_enabled = false
 
   attribute {
     name = "pk"
@@ -284,9 +277,6 @@ resource "aws_dynamodb_table" "control" {
   server_side_encryption {
     enabled     = true
     kms_key_arn = aws_kms_key.main.arn
-  }
-  lifecycle {
-    prevent_destroy = true
   }
 }
 
@@ -344,6 +334,7 @@ resource "aws_sqs_queue_policy" "ingest" {
 resource "aws_ecr_repository" "api" {
   name                 = "${local.prefix}/api"
   image_tag_mutability = "IMMUTABLE"
+  force_delete         = true
   image_scanning_configuration {
     scan_on_push = true
   }
@@ -356,6 +347,7 @@ resource "aws_ecr_repository" "api" {
 resource "aws_ecr_repository" "worker" {
   name                 = "${local.prefix}/worker"
   image_tag_mutability = "IMMUTABLE"
+  force_delete         = true
   image_scanning_configuration {
     scan_on_push = true
   }
@@ -394,7 +386,7 @@ resource "random_password" "redis_auth" {
 resource "aws_secretsmanager_secret" "redis_auth" {
   name                    = "${local.prefix}/redis-auth-token"
   kms_key_id              = aws_kms_key.main.arn
-  recovery_window_in_days = 7
+  recovery_window_in_days = 0
 }
 
 resource "aws_secretsmanager_secret_version" "redis_auth" {

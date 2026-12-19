@@ -7,7 +7,8 @@ from opensearchpy import AWSV4SignerAuth, OpenSearch, RequestsHttpConnection
 
 from data_ingestion.opensearch_schema import DEFAULT_INDEX_NAME
 
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "amazon.titan-embed-text-v2:0")
+EMBEDDING_DIMENSION = int(os.environ.get("EMBEDDING_DIMENSION", "512"))
 
 
 def region() -> str:

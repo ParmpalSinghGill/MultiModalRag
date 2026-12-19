@@ -25,7 +25,7 @@ BACKUP_BUCKET = os.environ["BACKUP_BUCKET"]
 SNAPSHOT_BASE_PATH = os.environ["SNAPSHOT_BASE_PATH"]
 SNAPSHOT_ROLE_ARN = os.environ["SNAPSHOT_ROLE_ARN"]
 REQUIRED_INDEX = os.environ["OPENSEARCH_INDEX"]
-EMBEDDING_DIMENSION = int(os.environ.get("EMBEDDING_DIMENSION", "384"))
+EMBEDDING_DIMENSION = int(os.environ.get("EMBEDDING_DIMENSION", "512"))
 
 ENDPOINT_PATTERN = re.compile(r"^[a-z0-9.-]+\.es\.amazonaws\.com$")
 ALB_PATTERN = re.compile(r"^[A-Za-z0-9.-]+\.elb\.amazonaws\.com$")
@@ -73,7 +73,7 @@ def cluster_health(e: Dict) -> Dict:
 
 def list_indices(e: Dict) -> Dict:
     call(e["endpoint"], "POST", "_refresh")
-    rows = call(e["endpoint"], "GET", "_cat/indices?format=json&h=index,health,status,docs.count,uuid")
+    rows = call(e["endpoint"], "GET", "_cat/indices?format=json&h=index%2Chealth%2Cstatus%2Cdocs.count%2Cuuid")
     return {"indices": {
         row["index"]: {
             "docs": int(row.get("docs.count") or 0),
@@ -178,6 +178,34 @@ def verify_index(e: Dict) -> Dict:
     return {"ok": ok, "reason": None if ok else "k-NN settings or embedding mapping do not match"}
 
 
+def sample_docs(e: Dict) -> Dict:
+    """Run a match_all query on an index to inspect stored text, metadata, and embeddings.
+
+    Note: OpenSearch defaults to size=10 if omitted (never returns all documents at once).
+    This helper defaults to size=5 and lets you pass a larger size (up to 1000).
+    """
+    index = safe_name(e.get("index") or REQUIRED_INDEX)
+    size = int(e.get("size", 5))
+    size = max(1, min(size, 1000))
+    include_embedding = bool(e.get("include_embedding", True))
+
+    body: Dict[str, Any] = {"size": size, "query": {"match_all": {}}}
+    if e.get("doc_id") or e.get("document_id"):
+        body["query"] = {"term": {"document_id": str(e.get("document_id") or e.get("doc_id"))}}
+    if not include_embedding:
+        body["_source"] = {"excludes": ["embedding"]}
+
+    result = call(e["endpoint"], "POST", f"{index}/_search", body)
+    hits_block = result.get("hits", {})
+    total = hits_block.get("total", {})
+    total_val = total.get("value") if isinstance(total, dict) else total
+    hits = [
+        {"_id": h.get("_id"), "_score": h.get("_score"), "_source": h.get("_source", {})}
+        for h in hits_block.get("hits", [])
+    ]
+    return {"index": index, "total": total_val, "returned": len(hits), "hits": hits}
+
+
 def http_check(e: Dict) -> Dict:
     host = e["host"]
     if not ALB_PATTERN.match(host):
@@ -191,7 +219,7 @@ ACTIONS = {
     for function in (
         cluster_health, list_indices, register_repository, verify_repository, get_snapshot,
         create_snapshot, restore_snapshot, recovery_active, delete_partial_index,
-        ensure_index, verify_index, http_check,
+        ensure_index, verify_index, sample_docs, http_check,
     )
 }
 

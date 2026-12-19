@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from data_generation.bedrock_generator import BEDROCK_MODELS, DEFAULT_MODEL_ID
 from data_generation.rag_pipeline import MultimodalRAGPipeline
-from services.common import index_name, opensearch_client, region
+from services.common import EMBEDDING_DIMENSION, EMBEDDING_MODEL, index_name, opensearch_client, region
 
 PRESIGN_SECONDS = 900
 
@@ -42,6 +42,8 @@ def build_pipeline() -> MultimodalRAGPipeline:
         redis_password=os.environ.get("REDIS_AUTH_TOKEN") or None,
         model_id=os.environ.get("BEDROCK_MODEL_ID", DEFAULT_MODEL_ID),
         region_name=os.environ.get("BEDROCK_REGION", region()),
+        embedding_model_name=EMBEDDING_MODEL,
+        embedding_dimension=EMBEDDING_DIMENSION,
     )
 
 

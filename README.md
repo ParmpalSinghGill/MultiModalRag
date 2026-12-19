@@ -59,6 +59,10 @@ MultiFormatRag/
 │   ├── lambda/                     # Event handlers & in-VPC OpenSearch proxies
 │   └── bin/                        # Build and deployment automation scripts
 │
+├── cloud_eval/                     # Cloud N-Questions Runner & S3 Upload Sync
+│   ├── run_n_questions.py          # Checks S3 (skips existing), queries API, saves JSON
+│   └── README.md                   # Usage guide for cloud N-question evaluation
+│
 ├── services/                       # Containerized microservices (FastAPI & Workers)
 ├── docker-compose.yml              # Local OpenSearch, Dashboards, Redis, Commander
 ├── start_backend.sh                # Single-command startup & healthcheck script
@@ -153,6 +157,13 @@ infra/bin/ragctl start
 infra/bin/ragctl stop
 ```
 
+### Run N Questions Against the Cloud API
+After running `infra/bin/03_resume.sh`, run N questions (uploads missing docs to S3, skips existing ones, queries `/query`, and saves results to a JSON file):
+```bash
+conda run -n ERAG python cloud_eval/run_n_questions.py -n 5
+```
+See **[cloud_eval/README.md](cloud_eval/README.md)** for full options and output details.
+
 ---
 
 ## 📚 Technical Documentation
@@ -160,6 +171,7 @@ infra/bin/ragctl stop
 - 🏛️ **[architecture.md](file:///media/parmpal/Data/Codes/VibeCoding/Rags/MultiFormatRag/architecture.md):** Deep technical specification with Mermaid sequence diagrams, data schemas, and mathematical normalization formulas.
 - 🖥️ **[GUI.md](file:///media/parmpal/Data/Codes/VibeCoding/Rags/MultiFormatRag/GUI.md):** Detailed guide for exploring chunks and cache keys via OpenSearch Dashboards and Redis Commander.
 - ☁️ **[infra/README.md](file:///media/parmpal/Data/Codes/VibeCoding/Rags/MultiFormatRag/infra/README.md):** AWS deployment guide, Step Functions layout, and `ragctl` controller operations.
+- 🧪 **[cloud_eval/README.md](cloud_eval/README.md):** Cloud N-questions evaluation runner (S3 skip-if-exists upload, ingestion wait, SigV4 `/query`, JSON output).
 
 ---
 

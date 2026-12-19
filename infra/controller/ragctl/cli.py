@@ -182,7 +182,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ragctl", description=__doc__)
     parser.add_argument("--project", default=os.environ.get("RAGCTL_PROJECT", "mfrag"))
     parser.add_argument("--environment", default=os.environ.get("RAGCTL_ENVIRONMENT", "prod"))
-    parser.add_argument("--region", default=os.environ.get("AWS_REGION", "us-east-1"))
+    parser.add_argument(
+        "--region",
+        default=os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "ap-southeast-2",
+    )
     parser.add_argument("--profile", default=os.environ.get("AWS_PROFILE"))
     commands = parser.add_subparsers(dest="command", required=True)
 

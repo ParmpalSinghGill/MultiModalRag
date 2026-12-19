@@ -14,7 +14,7 @@ variable "environment" {
 
 variable "region" {
   type    = string
-  default = "us-east-1"
+  default = "ap-southeast-2"
 }
 
 variable "state_bucket" {
@@ -74,6 +74,8 @@ variable "bedrock_model_ids" {
     "amazon.nova-micro-v1:0",
     "amazon.nova-lite-v1:0",
     "mistral.mistral-7b-instruct-v0:2",
+    "nvidia.nemotron-nano-3-30b",
+    "amazon.titan-embed-text-v2:0",
   ]
 }
 

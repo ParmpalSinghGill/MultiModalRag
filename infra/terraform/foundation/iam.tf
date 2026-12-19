@@ -91,6 +91,11 @@ data "aws_iam_policy_document" "worker_task" {
     actions   = ["es:ESHttpGet", "es:ESHttpHead", "es:ESHttpPost", "es:ESHttpPut"]
     resources = ["${local.domain_arn}/*"]
   }
+  statement {
+    sid       = "InvokeTitanEmbeddings"
+    actions   = ["bedrock:InvokeModel"]
+    resources = ["arn:${local.partition}:bedrock:*::foundation-model/amazon.titan-embed-text-v2:0"]
+  }
 }
 
 resource "aws_iam_role_policy" "worker_task" {

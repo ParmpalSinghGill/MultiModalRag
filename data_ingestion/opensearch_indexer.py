@@ -37,7 +37,9 @@ class OpenSearchIndexer:
         host: str = "localhost",
         port: int = 9200,
         index_name: str = "multimodal_rag_finance",
-        embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
+        embedding_model_name: str = "amazon.titan-embed-text-v2:0",
+        embedding_dimension: int = 512,
+        embedding_region: str = "ap-southeast-2",
         device: str = "cuda",  # falls back to cpu if cuda unavailable
         client: Optional[OpenSearch] = None  # pre-built client, e.g. SigV4 for Amazon OpenSearch Service
     ):
@@ -45,7 +47,9 @@ class OpenSearchIndexer:
         self.port = port
         self.index_name = index_name
         self.embedding_model_name = embedding_model_name
+        self.embedding_region = embedding_region
         self.managed_cluster = client is not None
+        self.use_bedrock_embeddings = embedding_model_name.startswith("amazon.titan-embed")
 
         # Connect to OpenSearch
         self.client = client or OpenSearch(
@@ -56,19 +60,26 @@ class OpenSearchIndexer:
             timeout=30
         )
 
-        # Load embedding model
-        print(f"[*] Loading SentenceTransformer model '{embedding_model_name}'...")
-        try:
-            self.model = SentenceTransformer(embedding_model_name, device=device)
-        except Exception:
-            print("[!] Fallback to CPU for SentenceTransformer")
-            self.model = SentenceTransformer(embedding_model_name, device="cpu")
-
-        if hasattr(self.model, "get_embedding_dimension"):
-            self.dimension = self.model.get_embedding_dimension()
+        if self.use_bedrock_embeddings:
+            import boto3
+            self.bedrock_client = boto3.client("bedrock-runtime", region_name=embedding_region)
+            self.model = None
+            self.dimension = int(embedding_dimension)
+            print(f"[✓] Bedrock Embedding model ready: {embedding_model_name} (dim={self.dimension}, region={embedding_region})")
         else:
-            self.dimension = self.model.get_sentence_embedding_dimension()
-        print(f"[✓] SentenceTransformer ready (Embedding dimension: {self.dimension})")
+            # Load local SentenceTransformer model
+            print(f"[*] Loading SentenceTransformer model '{embedding_model_name}'...")
+            try:
+                self.model = SentenceTransformer(embedding_model_name, device=device)
+            except Exception:
+                print("[!] Fallback to CPU for SentenceTransformer")
+                self.model = SentenceTransformer(embedding_model_name, device="cpu")
+
+            if hasattr(self.model, "get_embedding_dimension"):
+                self.dimension = self.model.get_embedding_dimension()
+            else:
+                self.dimension = self.model.get_sentence_embedding_dimension()
+            print(f"[✓] SentenceTransformer ready (Embedding dimension: {self.dimension})")
 
     def _ensure_cluster_ready(self):
         """Disables disk threshold blocks for smooth local development."""
@@ -117,7 +128,25 @@ class OpenSearchIndexer:
         return True
 
     def embed_texts(self, texts: List[str], batch_size: int = 32) -> List[List[float]]:
-        """Encodes texts into normalized vectors."""
+        """Encodes texts into normalized vectors (Bedrock Titan V2 or local SentenceTransformer)."""
+        if self.use_bedrock_embeddings:
+            vectors: List[List[float]] = []
+            for text in texts:
+                payload = {
+                    "inputText": (text or " ")[:25000],
+                    "dimensions": self.dimension,
+                    "normalize": True,
+                }
+                resp = self.bedrock_client.invoke_model(
+                    modelId=self.embedding_model_name,
+                    contentType="application/json",
+                    accept="application/json",
+                    body=json.dumps(payload),
+                )
+                body = json.loads(resp["body"].read())
+                vectors.append(body["embedding"])
+            return vectors
+
         embeddings = self.model.encode(
             texts,
             batch_size=batch_size,
@@ -181,7 +210,7 @@ class OpenSearchIndexer:
         doc_filter: Optional[str] = None
     ) -> List[Dict[str, Any]]:
         """Performs vector k-NN search against OpenSearch."""
-        query_vector = self.model.encode(query_text, normalize_embeddings=True).tolist()
+        query_vector = self.embed_texts([query_text])[0]
 
         knn_clause = {
             "knn": {

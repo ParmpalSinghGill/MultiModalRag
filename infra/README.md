@@ -3,6 +3,8 @@
 This directory deploys MultiFormat RAG to AWS and provides `ragctl`, which shuts down
 hourly-billed infrastructure when you are not working and restores it later.
 
+> For a detailed walkthrough of **where to upload documents**, **how data flows through S3 → SQS → Step Functions → Fargate → OpenSearch → Bedrock**, and **where state is stored**, see [PIPELINE_GUIDE.md](PIPELINE_GUIDE.md).
+
 ## Layout
 
 | Path | Purpose |
@@ -36,7 +38,105 @@ Terraform alone creates and deletes resources. `ragctl` uses Boto3 only for read
 operational switches: the pipe's running state, the ECS desired count and the ingestion
 gate. Terraform ignores those two resource attributes, so the tools cannot fight.
 
-## First deployment
+## Lifecycle scripts (`infra/bin/`)
+
+For day-to-day learning and operation, four helper scripts wrap the manual Terraform and
+`ragctl` commands below:
+
+| Script | Stage Covered | Summary |
+|---|---|---|
+| `infra/bin/01_initial_deploy.sh [image-tag]` | **Stage 1: Initial Deploy** | Bootstraps state, deploys `foundation`, builds/pushes Docker images, and starts `runtime`. |
+| `infra/bin/02_pause.sh [options]` | **Stage 3: Pause** | Snapshots OpenSearch to S3 and destroys `runtime` while keeping `foundation` and all data. |
+| `infra/bin/03_resume.sh [options]` | **Stage 4/5: Resume & Code Update** | Restores `runtime` + OpenSearch snapshot; optionally rebuilds images and updates `foundation`. |
+| `infra/bin/04_destroy_all.sh [--yes]` | **Stage 6: Destroy All** | Permanently deletes `runtime`, `foundation`, and `bootstrap` (\$0.00/mo ongoing cost). |
+
+---
+
+### 1. `01_initial_deploy.sh` — Initial Deploy & Start
+
+```bash
+./infra/bin/01_initial_deploy.sh [image-tag]
+```
+
+* **Arguments:**
+  * `[image-tag]` *(optional, default: `2026-11-18-1`)* — Immutable Docker tag written to `foundation/terraform.tfvars` and pushed to ECR for both `api` and `worker` images.
+* **What it creates, builds, and starts:**
+  1. **Bootstrap (`infra/terraform/bootstrap`)**: Runs `terraform init` and `terraform apply -auto-approve` to create the Terraform remote-state S3 bucket (`mfrag-prod-tfstate-<account-id>`), and writes `infra/terraform/backend.hcl`.
+  2. **Foundation Config (`infra/terraform/foundation/terraform.tfvars`)**: Copies `terraform.tfvars.example` if missing, and sets `state_bucket` and `image_tag`.
+  3. **Foundation (`infra/terraform/foundation`)**: Runs `terraform init` and `terraform apply -auto-approve` to create persistent resources: S3 (`documents`, `backups`), DynamoDB (`documents`, `control`), SQS + DLQ, EventBridge Pipe, Step Functions, ECS cluster & worker task definitions, Lambdas, API Gateway, VPC/subnets/security groups/endpoints, ECR repositories, and KMS key.
+  4. **Docker Images (`infra/bin/build-images`)**: Builds `services/Dockerfile.api` and `services/Dockerfile.worker` for `linux/amd64`, logs in to ECR, and pushes both images with `<image-tag>`.
+  5. **Runtime (`infra/bin/ragctl start --yes`)**: Creates OpenSearch (`t3.small.search`), ALB, ECS Fargate API service, API Gateway VPC Link + `/query` route, and NAT Gateway / Redis (if enabled), initializes the OpenSearch index, and opens the ingestion gate + EventBridge Pipe.
+  6. Prints the `documents_bucket` name and an `aws s3 cp` command to upload documents and trigger ingestion.
+
+---
+
+### 2. `02_pause.sh` — Pause (Save State & Stop Hourly Billing)
+
+```bash
+./infra/bin/02_pause.sh [--yes] [--dry-run] [--drain-timeout N] [--requeue-on-timeout]
+```
+
+* **Arguments** *(all forwarded to `ragctl stop`)*:
+  * `--yes` — Skips the interactive `stop mfrag-prod` confirmation prompt.
+  * `--dry-run` — Previews the stop plan without changing or deleting anything.
+  * `--drain-timeout N` — Seconds to wait for running ingestion tasks to finish (default: `3600`).
+  * `--requeue-on-timeout` — If active ingestion exceeds `--drain-timeout`, safely requeues in-flight executions back into SQS and stops them.
+* **What it updates, saves, and destroys:**
+  1. Closes the ingestion gate in DynamoDB and pauses the EventBridge Pipe (new S3 uploads wait safely in SQS).
+  2. Drains running Step Functions executions and Fargate worker tasks.
+  3. Takes an **OpenSearch snapshot** into the `backups` S3 bucket and verifies `SUCCESS`, zero failed shards, and all indices present.
+  4. Writes a checksummed manifest (`latest.json`) to S3 with the snapshot ID and runtime state.
+  5. Scales the ECS API service to `0` and runs `terraform destroy` **only on `infra/terraform/runtime`** (deleting OpenSearch, ALB, ECS API service, VPC Link, and NAT Gateway / Redis if enabled).
+  6. **Preserves** `foundation` and `bootstrap` (S3 documents, S3 snapshots, DynamoDB tables, SQS queues, ECR images).
+
+---
+
+### 3. `03_resume.sh` — Resume from Saved State (+ Optional Code Update)
+
+```bash
+# Normal resume from the latest S3 snapshot:
+./infra/bin/03_resume.sh [--yes] [--dry-run] [--ignore-snapshot] [--skip-reconcile]
+
+# Rebuild app code, update foundation, and restart runtime:
+./infra/bin/03_resume.sh --update-code <new-image-tag>
+```
+
+* **Arguments:**
+  * `--update-code <new-image-tag>` — Triggers a full **code update** before resuming:
+    1. Builds and pushes new `api` and `worker` Docker images with `<new-image-tag>` via `infra/bin/build-images`.
+    2. Updates `image_tag` in `infra/terraform/foundation/terraform.tfvars`.
+    3. Runs `terraform apply -auto-approve` on `foundation` to register new ECS task definitions.
+    4. Checks `ragctl status --json`: if `runtime` is currently active, runs `ragctl stop --yes` first so the API service cleanly switches to the new image.
+    5. Runs `ragctl start --yes` to bring `runtime` up on the updated code.
+  * `--yes` — Skips confirmation prompts.
+  * `--dry-run` — Previews what `ragctl start` would restore/create without making changes.
+  * `--ignore-snapshot` — Creates an empty OpenSearch index and re-indexes all documents from S3 instead of restoring the snapshot.
+  * `--skip-reconcile` — Skips scanning S3 `raw/` for documents without a recorded DynamoDB outcome.
+* **What it creates, restores, and resumes:**
+  1. Validates ECR images, service-linked role, and the latest S3 snapshot/manifest.
+  2. Runs `terraform apply` on `infra/terraform/runtime` to recreate OpenSearch, ALB, ECS API service, VPC Link, and NAT Gateway / Redis (if enabled).
+  3. **Restores the OpenSearch index** from the verified S3 snapshot and checks document counts.
+  4. **Reconciles S3 `raw/` vs. DynamoDB**, re-queuing any documents uploaded while paused (or whose SQS messages expired).
+  5. Opens the ingestion gate and resumes the EventBridge Pipe.
+
+---
+
+### 4. `04_destroy_all.sh` — Permanent Destroy All
+
+```bash
+./infra/bin/04_destroy_all.sh [--yes]
+```
+
+* **Arguments:**
+  * `--yes` — Skips the interactive `Type "destroy all" to continue` confirmation prompt.
+* **Works directly after `01_initial_deploy.sh`** without needing `02_pause.sh` or `03_resume.sh` first.
+* **What it destroys (in order):**
+  1. **Runtime (`infra/terraform/runtime`)**: If `backend.hcl` exists and `runtime` has resources in state, runs `terraform destroy -auto-approve` directly (skipping the slow OpenSearch snapshot since everything is being deleted).
+  2. **Foundation (`infra/terraform/foundation`)**: If `foundation` has resources in state, runs `terraform destroy -auto-approve` — deleting S3 buckets (`force_destroy = true`), DynamoDB tables, ECR repositories (`force_delete = true`), SQS queues, Step Functions, EventBridge Pipe, Lambdas, API Gateway, VPC, and scheduling the KMS key for deletion (`7` days, billing stops immediately).
+  3. **Bootstrap (`infra/terraform/bootstrap`)**: Runs `terraform destroy -auto-approve` to delete the Terraform state S3 bucket (`force_destroy = true`).
+  4. Removes `infra/terraform/backend.hcl` so the next `01_initial_deploy.sh` starts completely clean. Ongoing AWS cost is **\$0.00/month**.
+
+## First deployment (manual steps)
 
 Requires Terraform 1.10+, AWS CLI, Docker, Python 3.10+ with `boto3`, and administrator
 credentials for the bootstrap and foundation stacks.
@@ -104,8 +204,9 @@ same command: it resumes and checks real AWS state before each step. Logs are wr
 - Bucket policies deny object deletion under `raw/`, `processed/`, `figures/`,
   `infrastructure-state/` and `opensearch-snapshots/`. Only principals you list, and the
   snapshot role inside its own repository, are exempt.
-- Stateful foundation resources use `prevent_destroy`; DynamoDB also has deletion
-  protection and point-in-time recovery.
+- DynamoDB keeps point-in-time recovery enabled (`prevent_destroy` and
+  `deletion_protection_enabled` are disabled so `04_destroy_all.sh` can tear down
+  the learning environment cleanly; re-enable them for production).
 
 Queued messages expire after 14 days, and an alarm fires at 10 days. `start` still recovers
 expired work by comparing `raw/` with the job table.

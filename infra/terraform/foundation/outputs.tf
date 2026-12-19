@@ -118,6 +118,10 @@ output "api_consumer_policy_arn" {
   value = aws_iam_policy.api_consumer.arn
 }
 
+output "cloudwatch_dashboard_url" {
+  value = "https://${var.region}.console.aws.amazon.com/cloudwatch/home?region=${var.region}#dashboards:name=${aws_cloudwatch_dashboard.main.dashboard_name}"
+}
+
 output "ecr_repository_urls" {
   value = { api = aws_ecr_repository.api.repository_url, worker = aws_ecr_repository.worker.repository_url }
 }

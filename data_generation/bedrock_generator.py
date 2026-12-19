@@ -47,9 +47,15 @@ BEDROCK_MODELS: Dict[str, Dict[str, Any]] = {
         "output_cost_per_1k": 0.00020,
         "description": "Fast European open-weights model on Bedrock.",
     },
+    "nvidia.nemotron-nano-3-30b": {
+        "name": "NVIDIA Nemotron 3 Nano 30B",
+        "input_cost_per_1k": 0.00006,
+        "output_cost_per_1k": 0.00024,
+        "description": "30B MoE open-weights model on Bedrock at ultra-low cost.",
+    },
 }
 
-DEFAULT_MODEL_ID = "meta.llama3-8b-instruct-v1:0"
+DEFAULT_MODEL_ID = "nvidia.nemotron-nano-3-30b"
 
 DEFAULT_SYSTEM_PROMPT = """You are an expert financial and document intelligence assistant for a Multimodal RAG system.
 Your task is to provide clear, accurate, and concise answers based on the provided context excerpts (which include document text, financial tables, and chart descriptions).
